@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>NammaKasa: PAO 58 GTC Cantonment Tracker Map</title>
+    
+    <!-- Core Leaflet Map Engine JavaScript Asset Injection -->
+    <script src="https://unpkg.com"></script>
+    
+    <!-- Linking your separate style.css file -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <div class="app-wrapper">
+      
+      <!-- Top Floating Header Box -->
+      <header class="app-header">
+        <div>
+          <h1 class="brand-title">NammaKasa</h1>
+          <p class="brand-subtitle">PAO 58 GTC Cantonment Area Map</p>
+        </div>
+      </header>
+
+      <!-- Main Action Callout Button -->
+      <div class="action-container">
+        <button class="btn-report" onclick="openModal()">
+          📍 Log Incident Inside GTC
+        </button>
+      </div>
+
+      <!-- Pop-up Form Modal Layer -->
+      <div class="modal-overlay" id="reportModal" onclick="closeModalOutside(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <h3>Report New Waste Spot</h3>
+            <button class="btn-close" onclick="closeModal()">&times;</button>
+          </div>
+          <div class="modal-body">
+            <form id="garbageForm" onsubmit="submitForm(event)">
+              <div class="form-group">
+                <label for="wasteType">Type of Waste Material</label>
+                <select id="wasteType" class="form-control" required>
+                  <option value="Cantonment Dry Scrap">Dry Cantonment Scrap</option>
+                  <option value="Organic Leaf Yard Debris">Organic Leaf / Green Debris</option>
+                  <option value="Commercial Market Scrap">Commercial Market Waste</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="comments">Specific Field Details</label>
+                <textarea id="comments" class="form-control" rows="3" placeholder="Enter landmark descriptors or spot dimensions..."></textarea>
+              </div>
+              <button type="submit" class="btn-submit">Pin New Location on Map</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Graphical Map Display Element Canvas -->
+      <div id="map"></div>
+
+    </div>
+
+    <!-- Linking your separate script.js file -->
+    <script src="script.js"></script>
+  </body>
+</html>
